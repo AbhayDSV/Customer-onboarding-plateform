@@ -1,0 +1,412 @@
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #f0fdfa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+.login-split-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    background: white;
+    box-shadow: 0 0 60px rgba(59, 130, 246, 0.1);
+}
+
+/* Left Panel - Visual Content */
+.login-left-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #dbeafe 0%, #e9d5ff 50%, #ccfbf1 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-12);
+}
+
+.login-left-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    animation: fadeInLeft 0.8s ease-out;
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-bottom: var(--spacing-12);
+}
+
+.brand-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500));
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+}
+
+.login-brand h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.login-hero {
+    margin-bottom: var(--spacing-12);
+}
+
+.login-hero h1 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--text-primary);
+    line-height: var(--line-height-tight);
+    margin-bottom: var(--spacing-4);
+}
+
+.login-hero p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+}
+
+.login-features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+    padding: var(--spacing-5);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: all var(--transition-base);
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.feature-item:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.feature-item:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.feature-item:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.feature-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-accent-500));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.feature-text h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-1) 0;
+}
+
+.feature-text p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Decorative Shapes */
+.login-decorative-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 20s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-400));
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, var(--color-accent-400), var(--color-primary-400));
+    bottom: -50px;
+    left: -50px;
+    animation-delay: 5s;
+}
+
+.shape-3 {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--color-secondary-400), var(--color-accent-400));
+    top: 50%;
+    left: 20%;
+    animation-delay: 10s;
+}
+
+/* Right Panel - Form */
+.login-right-panel {
+    flex: 0 0 480px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-8);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeInRight 0.8s ease-out;
+}
+
+.login-form-header {
+    text-align: center;
+    margin-bottom: var(--spacing-10);
+    padding-bottom: var(--spacing-6);
+    border-bottom: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-400)) border-box;
+    border-bottom: 2px solid transparent;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+}
+
+.login-form-header h2 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-3);
+}
+
+.login-form-header p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+    margin: 0;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    padding: var(--spacing-8);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.3), rgba(250, 245, 255, 0.3));
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+}
+
+.error-message {
+    padding: var(--spacing-3) var(--spacing-4);
+    background-color: var(--color-error-light);
+    color: var(--color-error);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.login-links {
+    text-align: center;
+}
+
+.forgot-link {
+    color: var(--color-primary-600);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+    color: var(--color-primary-700);
+    text-decoration: underline;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: var(--spacing-6);
+    padding-top: var(--spacing-6);
+    border-top: 1px solid var(--color-neutral-200);
+}
+
+.login-footer p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0;
+}
+
+.login-footer a {
+    color: var(--color-primary-600);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.login-footer a:hover {
+    color: var(--color-primary-700);
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .login-split-container {
+        flex-direction: column;
+    }
+
+    .login-left-panel {
+        flex: 0 0 auto;
+        min-height: 40vh;
+        padding: var(--spacing-8);
+    }
+
+    .login-left-content {
+        max-width: 100%;
+    }
+
+    .login-hero h1 {
+        font-size: var(--font-size-3xl);
+    }
+
+    .login-features {
+        display: none;
+    }
+
+    .login-right-panel {
+        flex: 1;
+        padding: var(--spacing-6);
+    }
+}
+
+@media (max-width: 768px) {
+    .login-page {
+        padding: 0;
+    }
+
+    .login-left-panel {
+        min-height: 30vh;
+        padding: var(--spacing-6);
+    }
+
+    .login-hero h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .login-hero p {
+        font-size: var(--font-size-base);
+    }
+
+    .login-brand h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .login-right-panel {
+        padding: var(--spacing-4);
+    }
+
+    .login-form-header h2 {
+        font-size: var(--font-size-2xl);
+    }
+}

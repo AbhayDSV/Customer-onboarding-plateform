@@ -1,0 +1,469 @@
+.agreement-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #f0fdfa 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Decorative Background Elements */
+.agreement-page::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1));
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 20s infinite ease-in-out;
+}
+
+.agreement-page::after {
+    content: '';
+    position: fixed;
+    bottom: -150px;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(20, 184, 166, 0.1));
+    border-radius: 50%;
+    z-index: 0;
+    animation: float 25s infinite ease-in-out reverse;
+}
+
+.agreement-content {
+    padding: var(--spacing-8) var(--spacing-6);
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-10);
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.page-header h1 {
+    font-size: var(--font-size-4xl);
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-3);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.5px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    margin: 0;
+}
+
+.agreement-card {
+    margin-bottom: var(--spacing-8);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.12);
+    animation: fadeInUp 0.8s ease-out;
+    transition: all var(--transition-base);
+}
+
+.agreement-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.18);
+}
+
+.agreement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--spacing-6);
+    margin-bottom: var(--spacing-6);
+    border-bottom: 3px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, var(--color-primary-500), var(--color-secondary-500)) border-box;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    position: relative;
+}
+
+.agreement-header::before {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    border-radius: var(--radius-full);
+}
+
+.agreement-header h2 {
+    font-size: var(--font-size-xl);
+    margin: 0;
+    font-weight: var(--font-weight-bold);
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.agreement-document {
+    max-height: 450px;
+    overflow-y: auto;
+    padding: var(--spacing-6);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.4), rgba(250, 245, 255, 0.4));
+    border-radius: var(--radius-xl);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    margin-bottom: var(--spacing-6);
+    box-shadow: inset 0 2px 8px rgba(59, 130, 246, 0.05);
+}
+
+.agreement-document::-webkit-scrollbar {
+    width: 8px;
+}
+
+.agreement-document::-webkit-scrollbar-track {
+    background: rgba(239, 246, 255, 0.5);
+    border-radius: var(--radius-full);
+}
+
+.agreement-document::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-400));
+    border-radius: var(--radius-full);
+}
+
+.agreement-document pre {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    margin: 0;
+}
+
+.signature-preview {
+    padding: var(--spacing-6);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--color-success);
+    margin-bottom: var(--spacing-6);
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.15);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.signature-preview label {
+    display: block;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-4);
+    font-size: var(--font-size-lg);
+}
+
+.signature-image-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: var(--spacing-4);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-success);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.signature-image-wrapper img {
+    display: block;
+    max-width: 300px;
+    height: auto;
+}
+
+.signature-remove {
+    position: absolute;
+    top: var(--spacing-2);
+    right: var(--spacing-2);
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.signature-remove:hover {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    transform: scale(1.1);
+}
+
+.signature-meta {
+    margin-top: var(--spacing-4);
+    padding: var(--spacing-3);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius-lg);
+}
+
+.signature-meta p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin: var(--spacing-1) 0;
+    font-weight: var(--font-weight-medium);
+}
+
+.signature-action {
+    text-align: center;
+    padding: var(--spacing-10) 0;
+}
+
+.agreement-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-5);
+    padding: var(--spacing-8);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.5), rgba(250, 245, 255, 0.5));
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+    animation: fadeInUp 1s ease-out;
+}
+
+.agreement-actions button {
+    min-width: 180px;
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-base);
+}
+
+.agreement-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.2);
+}
+
+/* Signature Modal */
+.signature-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+.signature-modal {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 650px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    animation: scaleIn var(--transition-base) ease-out;
+}
+
+.signature-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-6);
+    border-bottom: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+        linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-400)) border-box;
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+}
+
+.signature-modal-header h3 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    background: linear-gradient(135deg, var(--color-primary-600), var(--color-secondary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.signature-modal-header button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: var(--spacing-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.signature-modal-header button:hover {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+    color: var(--color-error);
+}
+
+.signature-modal-body {
+    padding: var(--spacing-6);
+}
+
+.signature-modal-body p {
+    margin-bottom: var(--spacing-4);
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+.signature-canvas {
+    width: 100%;
+    height: 200px;
+    border: 2px dashed var(--color-primary-400);
+    border-radius: var(--radius-xl);
+    cursor: crosshair;
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.3), rgba(250, 245, 255, 0.3));
+    transition: all var(--transition-fast);
+}
+
+.signature-canvas:hover {
+    border-color: var(--color-primary-600);
+    background: linear-gradient(135deg, rgba(239, 246, 255, 0.5), rgba(250, 245, 255, 0.5));
+}
+
+.signature-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-3);
+    padding: var(--spacing-6);
+    border-top: 1px solid var(--color-neutral-200);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(30px, -30px) rotate(5deg);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) rotate(-5deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .agreement-content {
+        padding: var(--spacing-6) var(--spacing-4);
+    }
+
+    .page-header h1 {
+        font-size: var(--font-size-3xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .agreement-content {
+        padding: var(--spacing-4) var(--spacing-3);
+    }
+
+    .page-header {
+        margin-bottom: var(--spacing-6);
+    }
+
+    .page-header h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .page-header p {
+        font-size: var(--font-size-base);
+    }
+
+    .agreement-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-4);
+    }
+
+    .agreement-document {
+        max-height: 300px;
+    }
+
+    .agreement-actions {
+        flex-direction: column-reverse;
+        padding: var(--spacing-6);
+    }
+
+    .agreement-actions button {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .signature-modal {
+        width: 95%;
+        margin: var(--spacing-4);
+    }
+
+    .signature-canvas {
+        height: 150px;
+    }
+}
